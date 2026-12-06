@@ -1,0 +1,1141 @@
+/* =========================================================================
+   tsoraat Startseite — Stil der Freisinn-Seite (gienow-web), als
+   eigenständige Sections für Shopify. Alles hängt unter .ts, damit das
+   Theme (Dawn) und diese Seite sich nicht gegenseitig verbiegen.
+   Farben und Schrift stehen nur hier oben.
+   ========================================================================= */
+
+@font-face {
+  font-family: 'TS Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url('ts-plus-jakarta-sans.woff2') format('woff2');
+}
+
+.ts {
+  --violett: #5b47e0;
+  --violett-tief: #4835c6;
+  --violett-schleier: #ede9fd;
+  --koralle: #f79289;
+  --navy: #14143c;
+  --navy-tief: #0c0c28;
+  --lime: #8ce86b;
+  --papier: #ffffff;
+  --papier-alt: #f6f6f9;
+  --tinte: #10101a;
+  --tinte-weich: #4b4b60;
+  --tinte-zart: #6b6b80;
+  --hell-weich: rgba(255, 255, 255, 0.8);
+  --linie: rgba(16, 16, 26, 0.12);
+  --linie-hell: rgba(255, 255, 255, 0.3);
+
+  --radius-m: 16px;
+  --radius-l: 24px;
+  --radius-xl: 34px;
+  --schatten: 0 1px 2px rgba(16, 16, 26, 0.04), 0 12px 32px rgba(16, 16, 26, 0.07);
+
+  --breite: 1180px;
+  --rand: clamp(20px, 5vw, 56px);
+  --sektion: clamp(72px, 10vw, 136px);
+
+  --t-display: clamp(1.95rem, 6.2vw, 4.6rem);
+  --t-h1: clamp(2rem, 4.6vw, 3.4rem);
+  --t-h2: clamp(1.7rem, 3.4vw, 2.6rem);
+  --t-h3: clamp(1.25rem, 2vw, 1.6rem);
+  --t-h4: clamp(1.08rem, 1.4vw, 1.22rem);
+  --t-gross: clamp(1.06rem, 1.35vw, 1.2rem);
+  --t-text: 1.0625rem;
+  --t-klein: 0.95rem;
+  --t-mini: 0.8rem;
+
+  font-family: 'TS Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  font-size: var(--t-text);
+  line-height: 1.6;
+  color: var(--tinte);
+  background: var(--papier);
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: normal;
+}
+
+.ts :where(*, *::before, *::after) {
+  box-sizing: border-box;
+}
+.ts :where(h1, h2, h3, h4, p, ul, ol, blockquote, figure) {
+  margin: 0;
+}
+.ts :where(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+.ts :where(img) {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.ts :where(h1, h2, h3, h4) {
+  font-family: inherit;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.022em;
+  color: inherit;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+.ts :where(p) {
+  text-wrap: pretty;
+}
+.ts :where(a) {
+  color: inherit;
+}
+.ts :focus-visible {
+  outline: 2px solid var(--violett);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.ts .ts-dunkel :focus-visible,
+.ts .ts-violett :focus-visible {
+  outline-color: #fff;
+}
+
+/* Raster ---------------------------------------------------------------- */
+.ts-huelle {
+  width: 100%;
+  max-width: calc(var(--breite) + 2 * var(--rand));
+  margin-inline: auto;
+  padding-inline: var(--rand);
+}
+.ts-huelle--schmal {
+  max-width: calc(820px + 2 * var(--rand));
+}
+.ts-mitte {
+  text-align: center;
+}
+.ts-sektion {
+  padding-block: var(--sektion);
+}
+.ts-sektion--eng {
+  padding-block: clamp(48px, 7vw, 88px);
+}
+.ts-dunkel {
+  background: var(--navy);
+  color: #fff;
+}
+.ts-violett {
+  background: var(--violett);
+  color: #fff;
+}
+
+/* Typo ------------------------------------------------------------------ */
+.ts-display { font-size: var(--t-display); }
+.ts-h1 { font-size: var(--t-h1); }
+.ts-h2 { font-size: var(--t-h2); }
+.ts-h3 { font-size: var(--t-h3); }
+.ts-h4 { font-size: var(--t-h4); }
+.ts-lead {
+  font-size: var(--t-gross);
+  line-height: 1.58;
+  color: var(--tinte-weich);
+}
+.ts-klein {
+  font-size: var(--t-klein);
+  color: var(--tinte-weich);
+}
+.ts-kicker {
+  display: inline-block;
+  font-size: var(--t-mini);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--violett);
+}
+.ts-dunkel .ts-kicker,
+.ts-violett .ts-kicker {
+  color: var(--lime);
+}
+.ts-dunkel .ts-lead,
+.ts-violett .ts-lead {
+  color: var(--hell-weich);
+}
+
+/* Knöpfe ---------------------------------------------------------------- */
+.ts-knopf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 26px;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  font: inherit;
+  font-size: var(--t-klein);
+  font-weight: 650;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease,
+    color 0.2s ease;
+}
+.ts-knopf:hover { transform: translateY(-2px); }
+.ts-knopf:active { transform: translateY(0); }
+.ts-knopf--violett {
+  background: var(--violett);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(91, 71, 224, 0.28);
+}
+.ts-knopf--violett:hover { background: var(--violett-tief); }
+.ts-knopf--weiss {
+  background: #fff;
+  color: var(--tinte);
+  box-shadow: var(--schatten);
+}
+.ts-knopf--weiss:hover { background: var(--papier-alt); }
+.ts-knopf--umriss {
+  border-color: var(--linie);
+  color: var(--tinte);
+}
+.ts-knopf--umriss:hover {
+  border-color: var(--violett);
+  color: var(--violett);
+}
+.ts-knopf--umriss-hell {
+  border-color: var(--linie-hell);
+  color: #fff;
+}
+.ts-knopf--umriss-hell:hover { background: rgba(255, 255, 255, 0.14); }
+
+/* Hero ------------------------------------------------------------------ */
+.ts-hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(96px, 14vw, 184px) clamp(80px, 11vw, 140px);
+  background: var(--navy-tief);
+}
+.ts-hero__bild {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.ts-hero__bild img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ts-hero__bild::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 10, 34, 0.72) 0%,
+    rgba(10, 10, 34, 0.5) 45%,
+    rgba(10, 10, 34, 0.86) 100%
+  );
+}
+.ts-hero__innen {
+  position: relative;
+  z-index: 1;
+}
+.ts-hero__titel {
+  max-width: 24ch;
+  margin: 18px auto 0;
+}
+.ts-hero__text {
+  max-width: 56ch;
+  margin: 22px auto 0;
+}
+.ts-hero__aktion {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 32px;
+}
+.ts-hero__namen {
+  margin-top: 40px;
+  font-size: var(--t-klein);
+  color: var(--hell-weich);
+}
+
+/* Logo: Ring dreht langsam, Weltkarte scheint durch, Vektorgleichgewicht rotiert */
+.ts-logo {
+  position: relative;
+  display: block;
+  flex: none;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: #fff;
+  overflow: hidden;
+}
+.ts-logo__ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  -webkit-mask-image: radial-gradient(circle closest-side, transparent 66.5%, #000 67.5%);
+  mask-image: radial-gradient(circle closest-side, transparent 66.5%, #000 67.5%);
+  animation: ts-ring 90s linear infinite;
+}
+@keyframes ts-ring { to { transform: rotate(360deg); } }
+.ts-logo__mitte {
+  position: absolute;
+  inset: 16.5%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: radial-gradient(circle, #fffaf2 0%, #f8ecdc 100%);
+}
+.ts-logo__welt {
+  position: absolute;
+  inset: -6%;
+  width: 112%;
+  height: 112%;
+  max-width: none;
+  opacity: 0.9;
+}
+.ts-logo__ve {
+  position: absolute;
+  inset: 16.5%;
+  width: 67%;
+  height: 67%;
+}
+
+/* Kopfzeile: kleines animiertes Logo oben links */
+.ts.ts-kopflogo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: inherit;
+  text-decoration: none;
+  background: none;
+}
+.ts-logo--kopf {
+  width: 56px;
+  box-shadow: 0 0 0 1px rgba(16, 16, 26, 0.12);
+}
+.ts-kopflogo__name {
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+}
+
+/* Abschluss: großes Logo -------------------------------------------------- */
+.ts-fuss {
+  padding-block: var(--sektion);
+  background: var(--navy-tief);
+}
+.ts-fuss__innen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.ts-logo--fuss {
+  width: min(460px, 82vw);
+  margin-bottom: 40px;
+  box-shadow: 0 0 0 10px rgba(255, 255, 255, 0.08), 0 30px 80px rgba(0, 0, 0, 0.45);
+}
+.ts-fuss__text {
+  max-width: 40ch;
+  margin-top: 14px;
+  margin-bottom: 30px;
+}
+
+/* Stimmen (Laufband) ---------------------------------------------------- */
+.ts-stimmen__titel {
+  max-width: 28ch;
+  margin: 0 auto clamp(24px, 4vw, 40px);
+}
+.ts-band {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.ts-band__spur {
+  display: flex;
+  gap: 20px;
+  width: max-content;
+  padding-block: 6px;
+  animation: ts-band 70s linear infinite;
+}
+.ts-band:hover .ts-band__spur,
+.ts-band:focus-within .ts-band__spur {
+  animation-play-state: paused;
+}
+@keyframes ts-band {
+  to { transform: translateX(-50%); }
+}
+.ts-stimme {
+  flex: none;
+  width: min(80vw, 380px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 26px 26px 22px;
+  border-radius: var(--radius-l);
+  background: var(--papier-alt);
+}
+.ts-stimme p {
+  font-size: var(--t-klein);
+  line-height: 1.6;
+}
+.ts-stimme__name {
+  font-size: var(--t-mini);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--violett);
+}
+.ts-band.ist-angehalten .ts-band__spur {
+  animation-play-state: paused;
+}
+.ts-band__pause {
+  margin-top: 18px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1.5px solid var(--linie);
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-size: var(--t-mini);
+  font-weight: 650;
+  color: var(--tinte-weich);
+  cursor: pointer;
+}
+.ts-band__pause:hover {
+  border-color: var(--violett);
+  color: var(--violett);
+}
+.ts-stimmen__hinweis {
+  max-width: 70ch;
+  margin: 22px auto 0;
+  font-size: var(--t-mini);
+  color: var(--tinte-zart);
+}
+
+/* Aufatmen (Panel) ------------------------------------------------------ */
+.ts-panel-sektion {
+  padding-block: clamp(20px, 3vw, 40px);
+}
+.ts-panel {
+  padding: clamp(40px, 6vw, 88px) clamp(24px, 5vw, 72px);
+  border-radius: 28px;
+  text-align: center;
+}
+.ts-panel__titel {
+  max-width: 20ch;
+  margin-inline: auto;
+}
+.ts-panel__text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-top: 28px;
+}
+.ts-panel__text p {
+  max-width: 60ch;
+  color: var(--hell-weich);
+}
+.ts-panel__frage {
+  margin-top: 10px;
+  font-weight: 650;
+  color: #fff !important;
+}
+
+/* Schritte -------------------------------------------------------------- */
+.ts-schritte__titel {
+  max-width: 26ch;
+  margin: 0 auto clamp(28px, 4vw, 48px);
+}
+.ts-schritte__liste {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: clamp(20px, 3vw, 34px);
+  counter-reset: ts-schritt;
+}
+.ts-schritt {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--tinte-weich);
+}
+.ts-schritt::before {
+  counter-increment: ts-schritt;
+  content: counter(ts-schritt);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--violett-schleier);
+  color: var(--violett);
+  font-size: var(--t-h4);
+  font-weight: 700;
+}
+
+/* Zitat ----------------------------------------------------------------- */
+.ts-zitat {
+  position: relative;
+  padding: clamp(36px, 5vw, 56px) clamp(24px, 5vw, 64px);
+  border-radius: var(--radius-xl);
+  background: var(--violett-schleier);
+}
+.ts-zitat__zeichen {
+  display: block;
+  font-size: 4rem;
+  line-height: 0.6;
+  font-weight: 800;
+  color: var(--violett);
+}
+.ts-zitat__text {
+  margin-top: 14px;
+  font-size: var(--t-h4);
+  line-height: 1.55;
+  font-weight: 500;
+}
+.ts-zitat__name {
+  display: block;
+  margin-top: 22px;
+  font-style: normal;
+  font-weight: 700;
+}
+.ts-zitat__zusatz {
+  display: block;
+  margin-top: 4px;
+  font-size: var(--t-klein);
+  color: var(--tinte-weich);
+}
+
+/* Zwei Welten ----------------------------------------------------------- */
+.ts-welten__kopf {
+  max-width: 700px;
+  margin: 0 auto clamp(32px, 5vw, 56px);
+}
+.ts-welten__kopf .ts-lead {
+  margin-top: 16px;
+}
+.ts-welten__liste {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 3vw, 32px);
+}
+.ts-welt {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  padding: clamp(24px, 4vw, 52px);
+  border-radius: var(--radius-xl);
+  background: var(--papier-alt);
+}
+.ts-welt--gedreht .ts-welt__text {
+  order: 2;
+}
+.ts-welt__text h3 {
+  margin-top: 12px;
+}
+.ts-welt__text > p {
+  margin-top: 14px;
+}
+.ts-welt__punkte {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin: 22px 0 24px;
+}
+.ts-welt__punkte li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--tinte-weich);
+}
+.ts-welt__punkte svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 3px;
+  color: var(--violett);
+}
+.ts-welt__bereiche {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 26px;
+}
+.ts-welt__bereiche a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--linie);
+  font-size: var(--t-mini);
+  font-weight: 650;
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.ts-welt__bereiche a:hover {
+  border-color: var(--violett);
+  color: var(--violett);
+}
+.ts-welt__bild {
+  border-radius: var(--radius-l);
+  overflow: hidden;
+  background: #fff;
+  aspect-ratio: 1 / 1;
+}
+.ts-welt__bild img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 4%;
+  transition: transform 0.6s ease;
+}
+.ts-welt:hover .ts-welt__bild img {
+  transform: scale(1.03);
+}
+
+/* Tore (horizontale Karten) -------------------------------------------- */
+.ts-tore {
+  overflow: clip;
+}
+/* Scroll-Modus (per Skript): die Bühne steht, die Karten laufen mit dem Scrollen seitlich durch */
+.ts-tore--scroll {
+  padding-block: 0;
+}
+.ts-tore--scroll .ts-tore__buehne {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.ts-tore--scroll .ts-tore__spur {
+  overflow-x: hidden;
+  scroll-snap-type: none;
+}
+.ts-tore--scroll .ts-tore__hinweis {
+  display: none;
+}
+.ts-welten__notiz {
+  margin-top: clamp(28px, 4vw, 44px);
+  text-align: center;
+  font-size: var(--t-klein);
+  color: var(--tinte-zart);
+}
+.ts-tore__kopf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: clamp(28px, 4vw, 44px);
+}
+.ts-tore__titel {
+  max-width: 20ch;
+}
+.ts-tore__titel span {
+  color: var(--lime);
+}
+.ts-tore__hinweis {
+  font-size: var(--t-klein);
+  color: var(--hell-weich);
+}
+.ts-tore__spur {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(78vw, 300px);
+  gap: 18px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  margin-inline: calc(-1 * var(--rand));
+  padding: 0 var(--rand) 14px;
+  scroll-padding-inline: var(--rand);
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.4) transparent;
+}
+.ts-tor {
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 30px 26px;
+  border-radius: var(--radius-l);
+  background: #4335a9; /* 30 % Navy über Violett: Text hält AA */
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.ts-tor__num {
+  font-size: var(--t-mini);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--lime);
+}
+.ts-tor p {
+  font-size: var(--t-klein);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Weitere Bereiche ------------------------------------------------------ */
+.ts-weitere__titel {
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+.ts-weitere__raster {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+.ts-karte {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-l);
+  background: var(--papier-alt);
+  overflow: hidden;
+}
+.ts-karte__bild {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+.ts-karte__bild img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.ts-karte:hover .ts-karte__bild img {
+  transform: scale(1.04);
+}
+.ts-karte__inhalt {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 22px 20px 24px;
+}
+.ts-karte__unterzeile {
+  font-size: var(--t-klein);
+  font-weight: 650;
+  color: var(--violett);
+}
+.ts-karte__inhalt .ts-knopf {
+  margin-top: auto;
+}
+.ts-karte__inhalt .ts-klein {
+  margin-bottom: 10px;
+}
+
+/* Alle Bereiche (Verteiler) -------------------------------------------- */
+.ts-verteiler {
+  background: var(--papier-alt);
+}
+.ts-verteiler__kopf {
+  max-width: 720px;
+  margin: 0 auto clamp(28px, 4vw, 48px);
+}
+.ts-verteiler__kopf .ts-lead {
+  margin-top: 14px;
+}
+.ts-verteiler__raster {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(46%, 220px), 1fr));
+  gap: clamp(12px, 2vw, 20px);
+}
+.ts-kachel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: var(--radius-l);
+  background: #fff;
+  overflow: hidden;
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgba(16, 16, 26, 0.04);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.ts-kachel:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--schatten);
+}
+.ts-kachel__bild {
+  display: block;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #fff;
+}
+.ts-kachel__bild img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.ts-kachel:hover .ts-kachel__bild img {
+  transform: scale(1.05);
+}
+.ts-kachel__text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px 18px;
+}
+.ts-kachel__welt {
+  font-size: var(--t-mini);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--violett);
+}
+.ts-kachel__titel {
+  font-size: var(--t-h4);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--tinte);
+}
+.ts-kachel__zeile {
+  font-size: var(--t-klein);
+  line-height: 1.45;
+  color: var(--tinte-weich);
+}
+.ts-verteiler__aktion {
+  margin-top: clamp(28px, 4vw, 44px);
+}
+
+/* Geschichte ------------------------------------------------------------ */
+.ts-geschichte__innen {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(32px, 5vw, 72px);
+}
+.ts-geschichte__bild {
+  border-radius: var(--radius-l);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+.ts-geschichte__bild img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ts-geschichte__text p {
+  margin-top: 14px;
+  color: var(--hell-weich);
+}
+.ts-geschichte__aktion {
+  margin-top: 28px;
+}
+
+/* Zahlen ---------------------------------------------------------------- */
+.ts-zahlen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+.ts-zahl {
+  padding: 30px 24px;
+  border-radius: var(--radius-l);
+  background: var(--papier-alt);
+  text-align: center;
+}
+.ts-zahl__wert {
+  display: block;
+  font-size: var(--t-h1);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--violett);
+  font-variant-numeric: tabular-nums;
+}
+.ts-zahl__label {
+  display: block;
+  margin-top: 12px;
+  font-size: var(--t-klein);
+  color: var(--tinte-weich);
+}
+
+/* FAQ ------------------------------------------------------------------- */
+.ts-faq__unterzeile {
+  margin: 12px auto clamp(28px, 4vw, 44px);
+}
+.ts-faq__liste {
+  border-top: 1px solid var(--linie);
+}
+.ts-frage {
+  border-bottom: 1px solid var(--linie);
+}
+.ts-frage summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 48px;
+  padding: 22px 4px;
+  font-size: var(--t-h4);
+  font-weight: 650;
+  line-height: 1.35;
+  cursor: pointer;
+  list-style: none;
+}
+.ts-frage summary::-webkit-details-marker {
+  display: none;
+}
+.ts-frage summary::after {
+  content: '+';
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--violett-schleier);
+  color: var(--violett);
+  font-size: 1.3rem;
+  font-weight: 600;
+  transition: transform 0.25s ease;
+}
+.ts-frage[open] summary::after {
+  transform: rotate(45deg);
+}
+.ts-frage__antwort {
+  padding: 0 4px 24px;
+  color: var(--tinte-weich);
+}
+.ts-frage__antwort p + p {
+  margin-top: 10px;
+}
+
+/* Aufatmen mit Ketten-Animation ---------------------------------------
+   Übernommen aus gienowmethode-nachbau.pages.dev. Versteckt wird nur, wenn
+   das Skript läuft (.ts-js) und keine reduzierte Bewegung gewünscht ist. */
+.ts-kette {
+  --kette-grund: #0d0a38;
+  --kette-licht: #7367ff;
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(80px, 10vw, 110px) var(--rand) clamp(64px, 8vw, 90px);
+  background: var(--kette-grund);
+  color: #fff;
+  text-align: center;
+}
+.ts-kette__grund {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 80% 52% at 50% 50%, rgba(20, 16, 82, 0.55) 0%, transparent 70%);
+  transition: background 2.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ts-kette.ist-warm .ts-kette__grund {
+  background: radial-gradient(ellipse 130% 85% at 50% 50%, rgba(55, 42, 170, 0.28) 0%, rgba(115, 103, 255, 0.08) 42%, transparent 70%);
+}
+.ts-kette__orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 500px;
+  height: 500px;
+  margin: -250px 0 0 -250px;
+  border-radius: 50%;
+  border: 1px solid rgba(115, 103, 255, 0.05);
+  pointer-events: none;
+  animation: ts-orbit 8s ease-in-out infinite;
+}
+.ts-kette__orbit--gross {
+  width: 780px;
+  height: 780px;
+  margin: -390px 0 0 -390px;
+  animation-delay: 2.5s;
+}
+@keyframes ts-orbit { 0%, 100% { opacity: 0.2; } 50% { opacity: 0.6; } }
+
+.ts-kette__glieder {
+  position: relative;
+  flex-shrink: 0;
+  width: 200px;
+  height: 60px;
+  margin: 0 auto clamp(48px, 7vw, 72px);
+  color: var(--kette-licht);
+}
+.ts-kette__glied {
+  position: absolute;
+  top: 0;
+  opacity: 0;
+}
+.ts-kette__glied svg { display: block; }
+@keyframes ts-glied-rein {
+  from { opacity: 0; transform: translateY(-20px) scale(0.8); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes ts-glied-zittern {
+  0%, 100% { transform: translateX(0); }
+  35% { transform: translateX(-5px); }
+  65% { transform: translateX(5px); }
+}
+@keyframes ts-glied-reissen {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  18% { transform: translateX(-12px) rotate(-7deg); }
+  40% { transform: translateX(15px) rotate(8deg); }
+  62% { transform: translateX(-10px) rotate(-5deg); }
+  82% { transform: translateX(12px) rotate(5deg); }
+}
+.ts-kette__blitz {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 5;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(195, 190, 255, 0.96) 0%, rgba(115, 103, 255, 0.52) 32%, transparent 68%);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0);
+}
+.ts-kette__blitz.ist-aktiv { animation: ts-blitz 2.2s ease-out forwards; }
+@keyframes ts-blitz {
+  0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+  8% { opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(16); opacity: 0; }
+}
+.ts-kette__funke {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 10;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  animation: ts-funke var(--dauer) cubic-bezier(0.12, 0.8, 0.28, 1) var(--verzug) forwards;
+}
+@keyframes ts-funke {
+  from { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  to { opacity: 0; transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(0); }
+}
+
+.ts-kette__inhalt {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+  margin: 0 auto;
+}
+.ts-kette__titel {
+  margin-bottom: clamp(28px, 4vw, 40px);
+}
+.ts-kette__titel .ts-wort {
+  display: inline-block;
+}
+.ts-kette__titel .ist-schluessel {
+  color: #a49bff;
+  text-shadow: 0 0 30px rgba(115, 103, 255, 0.55);
+}
+.ts-kette__zeile {
+  margin-bottom: clamp(20px, 3vw, 32px);
+  font-size: var(--t-gross);
+  line-height: 1.8;
+  color: rgba(214, 216, 232, 0.92);
+}
+.ts-kette__frage {
+  margin-bottom: 0;
+  font-style: italic;
+  font-weight: 600;
+  color: #e3d6b8;
+}
+
+.ts-js .ts-kette__titel .ts-wort {
+  opacity: 0;
+  transform: translateY(28px);
+  filter: blur(6px);
+  transition: opacity 0.52s ease, transform 0.58s cubic-bezier(0.16, 1, 0.3, 1), filter 0.52s ease;
+}
+.ts-js .ts-kette__titel.ist-da .ts-wort {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+}
+.ts-js .ts-kette__zeile {
+  opacity: 0;
+  transform: translateY(32px);
+  filter: blur(5px);
+  transition: opacity 0.78s cubic-bezier(0.16, 1, 0.3, 1), transform 0.78s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.78s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ts-js .ts-kette__zeile.ist-da {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+}
+
+/* Einblenden -------------------------------------------------------------
+   Endzustand steht hier: ohne Skript (keine Klasse .ts-js) ist alles sichtbar. */
+.ts-js .ts-einblenden {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--ts-verzug, 0ms);
+}
+.ts-js .ts-einblenden.ist-da {
+  opacity: 1;
+  transform: none;
+}
+
+/* Schmal ---------------------------------------------------------------- */
+@media (max-width: 860px) {
+  .ts-welt,
+  .ts-geschichte__innen {
+    grid-template-columns: 1fr;
+  }
+  .ts-welt--gedreht .ts-welt__text {
+    order: 0;
+  }
+  .ts-welt__bild {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ts-band__spur {
+    animation: none;
+    width: auto;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+  .ts-band__spur [aria-hidden='true'],
+  .ts-band__pause {
+    display: none;
+  }
+  .ts-stimme {
+    scroll-snap-align: start;
+  }
+  .ts-js .ts-einblenden,
+  .ts-js .ts-kette__titel .ts-wort,
+  .ts-js .ts-kette__zeile {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+  .ts-kette__glieder,
+  .ts-kette__orbit {
+    display: none;
+  }
+  .ts-logo__ring {
+    animation: none;
+  }
+  .ts-knopf,
+  .ts-kachel,
+  .ts-kachel__bild img,
+  .ts-welt__bild img,
+  .ts-karte__bild img {
+    transition: none;
+  }
+}
